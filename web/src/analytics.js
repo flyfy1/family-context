@@ -8,17 +8,21 @@
     const path = location.hash.slice(1).split(/[?#]/, 1)[0] || '/';
     return routes.has(path) ? path : '/not-found';
   };
+  const GA_ID = 'G-1BT6RCD1CZ';
+  const GA_ROLLUP_ID = 'G-S3SWEL5RC8'; // shared integ.life rollup property (all sites, split by hostname)
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   const page = () => ({page_location: `https://family.integ.life${safePath()}`, page_title: 'Family Daily', page_referrer: ''});
   gtag('js', new Date());
-  gtag('config', 'G-1BT6RCD1CZ', {...page(), send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false});
+  for (const id of [GA_ID, GA_ROLLUP_ID]) {
+    gtag('config', id, {...page(), send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false});
+  }
   let previous;
   const track = () => {
     if (previous === safePath()) return;
     previous = safePath();
     gtag('set', page());
-    gtag('event', 'page_view', {...page(), send_to: 'G-1BT6RCD1CZ'});
+    gtag('event', 'page_view', {...page(), send_to: [GA_ID, GA_ROLLUP_ID]});
   };
   for (const method of ['pushState', 'replaceState']) {
     const original = window.history[method];
@@ -29,6 +33,6 @@
   track();
   const script = document.createElement('script');
   script.async = true;
-  script.src = 'https://www.googletagmanager.com/gtag/js?id=G-1BT6RCD1CZ';
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
   document.head.append(script);
 })();

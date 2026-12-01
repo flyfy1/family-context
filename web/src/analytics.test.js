@@ -14,5 +14,9 @@ test('reports only public route names and ignores private parameters',()=>{
  assert.equal(scripts.length,1);assert.equal(commands.filter(c=>c[1]==='page_view').length,2);
  assert.ok(!JSON.stringify(commands).includes('private-canary'));
  assert.ok(JSON.stringify(commands).includes('https://family.integ.life/space'));
+ // Also reports to the shared integ.life rollup property: one config each, every view sent to both.
+ assert.deepEqual(Array.from(commands.filter(c=>c[0]==='config'),c=>c[1]),['G-1BT6RCD1CZ','G-S3SWEL5RC8']);
+ for(const view of commands.filter(c=>c[1]==='page_view')) assert.deepEqual(Array.from(view[2].send_to),['G-1BT6RCD1CZ','G-S3SWEL5RC8']);
+ assert.ok(scripts[0].src.endsWith('G-1BT6RCD1CZ'));
 });
 test('self-hosted copies do not initialize Google',()=>{vm.runInNewContext(source,{location:{hostname:'localhost'}});});
