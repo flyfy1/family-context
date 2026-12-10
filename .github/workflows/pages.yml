@@ -1,10 +1,13 @@
-name: Deploy React app to GitHub Pages
+# PAUSED 2026-12-10: family.integ.life serves the static "paused" page (paused/) instead of the
+# React app, because the family backend is unreachable. To restore the app, revert the commit that
+# added this comment (it brings back the Node install/build steps and `path: backend/web`).
+name: Deploy paused page to GitHub Pages
 
 on:
   push:
     branches: [main]
     paths:
-      - "web/**"
+      - "paused/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -23,20 +26,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-      - name: Setup Node
-        uses: actions/setup-node@v7
-        with:
-          node-version: lts/*
-          cache: npm
-          cache-dependency-path: web/package-lock.json
-      - name: Install
-        working-directory: web
-        run: npm ci
-      - name: Build
-        working-directory: web
-        env:
-          VITE_API_BASE_URL: https://family-api.integ.life
-        run: npm run build
       - name: Configure Pages
         uses: actions/configure-pages@v6
         with:
@@ -44,7 +33,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: backend/web
+          path: paused
 
   deploy:
     environment:
